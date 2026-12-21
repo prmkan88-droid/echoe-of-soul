@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Global CSS Theme Variables */
+:root, [data-theme="cyberpunk"] {
+  --bg-primary: #05010c;
+  --bg-secondary: #0d041e;
+  --bg-card: rgba(20, 8, 45, 0.85);
+  --bg-card-hover: rgba(32, 14, 68, 0.95);
+  --bg-elevated: #160835;
+  --accent-primary: #f472d0;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(244, 114, 208, 0.35);
+  --text-primary: #fbf7ff;
+  --text-secondary: #d8b4fe;
+  --text-muted: #9373b5;
+  --border-color: rgba(168, 85, 247, 0.25);
+  --border-focus: rgba(244, 114, 208, 0.65);
+  --nav-bg: rgba(12, 4, 29, 0.96);
+  --accent-gradient: linear-gradient(135deg, #f472d0 0%, #a855f7 50%, #06b6d4 100%);
+  --theme-name: "Cyberpunk Neon";
+}
+
+[data-theme="minimalist"] {
+  --bg-primary: #0f1117;
+  --bg-secondary: #161922;
+  --bg-card: rgba(26, 31, 44, 0.85);
+  --bg-card-hover: rgba(35, 42, 59, 0.95);
+  --bg-elevated: #1e2433;
+  --accent-primary: #6366f1;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: rgba(148, 163, 184, 0.2);
+  --border-focus: rgba(99, 102, 241, 0.6);
+  --nav-bg: rgba(22, 25, 34, 0.96);
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #818cf8 50%, #38bdf8 100%);
+  --theme-name: "Minimalist Soft";
+}
+
+[data-theme="luxury"] {
+  --bg-primary: #090807;
+  --bg-secondary: #14110d;
+  --bg-card: rgba(28, 24, 18, 0.88);
+  --bg-card-hover: rgba(42, 36, 27, 0.96);
+  --bg-elevated: #241f17;
+  --accent-primary: #e5b869;
+  --accent-secondary: #d97706;
+  --accent-glow: rgba(229, 184, 105, 0.35);
+  --text-primary: #fffdfa;
+  --text-secondary: #e2d7c5;
+  --text-muted: #948975;
+  --border-color: rgba(229, 184, 105, 0.28);
+  --border-focus: rgba(229, 184, 105, 0.75);
+  --nav-bg: rgba(19, 17, 13, 0.97);
+  --accent-gradient: linear-gradient(135deg, #e5b869 0%, #f59e0b 50%, #b45309 100%);
+  --theme-name: "Luxury Dark";
+}
+
+[data-theme="emerald"] {
+  --bg-primary: #020e08;
+  --bg-secondary: #051a10;
+  --bg-card: rgba(8, 36, 22, 0.88);
+  --bg-card-hover: rgba(12, 54, 33, 0.96);
+  --bg-elevated: #0d3822;
+  --accent-primary: #10b981;
+  --accent-secondary: #06d6a0;
+  --accent-glow: rgba(16, 185, 129, 0.38);
+  --text-primary: #f0fdf4;
+  --text-secondary: #a7f3d0;
+  --text-muted: #34d399;
+  --border-color: rgba(16, 185, 129, 0.28);
+  --border-focus: rgba(16, 185, 129, 0.7);
+  --nav-bg: rgba(5, 26, 16, 0.97);
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+  --theme-name: "Emerald Matrix";
+}
+
+[data-theme="sunset"] {
+  --bg-primary: #0c0612;
+  --bg-secondary: #170b22;
+  --bg-card: rgba(38, 16, 54, 0.85);
+  --bg-card-hover: rgba(55, 24, 78, 0.95);
+  --bg-elevated: #29113d;
+  --accent-primary: #f97316;
+  --accent-secondary: #ec4899;
+  --accent-glow: rgba(249, 115, 22, 0.38);
+  --text-primary: #fff5f7;
+  --text-secondary: #fbcfe8;
+  --text-muted: #d977a6;
+  --border-color: rgba(249, 115, 22, 0.28);
+  --border-focus: rgba(249, 115, 22, 0.7);
+  --nav-bg: rgba(23, 11, 34, 0.97);
+  --accent-gradient: linear-gradient(135deg, #f97316 0%, #e11d48 50%, #9333ea 100%);
+  --theme-name: "Sunset Twilight";
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+  /* Smooth fade transition for premium theme switching */
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth transition for theme containers, cards, and navigation */
+#root, [data-theme], header, nav, section, button, div[id$="-root"] {
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Glassmorphism utility animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(244, 114, 208, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(244, 114, 208, 0.35);
+  }
+}
+
+.glow-pink {
+  animation: pulseGlow 4s infinite ease-in-out;
+}

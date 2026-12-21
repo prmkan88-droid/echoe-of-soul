@@ -1,0 +1,6 @@
+{
+  "name": "Эхо Души",
+  "description": "Премиальное веб-приложение ИИ-компаньонов с долгосрочной памятью, симуляцией речи и контекстной генерацией образов.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
